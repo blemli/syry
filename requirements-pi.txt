@@ -1,0 +1,7 @@
+vosk>=0.3.45
+sounddevice>=0.4.6
+gpiozero>=2.0
+lgpio>=0.2.2.0
+lxml>=4.9.0
+python-dotenv>=1.1.0
+requests>=2.32.3

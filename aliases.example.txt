@@ -1,0 +1,8 @@
+# spoken words = contact name as in the phonebook   (or = a phone number)
+# Use it for nicknames, and for names the model doesn't know:
+# spell them with words it does know (python desk.py check tells you which).
+
+mami = Mama
+res = Andreas Huber
+büel mann = Hans-Peter Bühlmann
+pizza = +41 52 000 00 00

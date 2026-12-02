@@ -1,0 +1,15 @@
+[Unit]
+Description=syry desk - push-to-talk dialer
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/syry
+ExecStart=/home/pi/syry/.venv/bin/python desk.py run
+Restart=always
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
