@@ -28,7 +28,7 @@ uv venv && uv pip install --python .venv -r requirements.txt
 .venv/bin/python phone.py "anna meier"   # dial without talking
 ```
 
-every module is its own bench test: `ear.py` (what does it hear?), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`.
+every module is its own bench test: `ear.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`.
 without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the file (16 kHz mono) into the ear with every press.
 
 ## deploy

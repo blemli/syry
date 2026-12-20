@@ -165,6 +165,8 @@ def _microphone():
             wanted = str(config().get("microphone", "usb")).lower()  # by hand in config.json: part of the name from `python -m sounddevice`
             named = [i for i, d in enumerate(sd.query_devices()) if d["max_input_channels"] and wanted in d["name"].lower()]
             device = named[0] if named else None  # None = whatever the system calls its microphone
+            if device is None and sd.default.device[0] < 0:
+                raise RuntimeError("no microphone to be found. not plugged in? or the service has it: only one can listen (sudo systemctl stop syry)")
             try:
                 sd.check_input_settings(device=device, samplerate=16000, channels=1, dtype="int16")
                 rate = 16000
