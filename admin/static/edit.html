@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>syry ⚙️</title>
+  <link rel="stylesheet" href="static/water.css" />
+  <script src="static/jsoneditor.js"></script>
+  <style>
+    .je-object__title, .je-header { display: none !important; }
+    .form-control { margin-bottom: 1.2em; }
+    #status, #taught { min-height: 1.5em; color: #4a9; }
+  </style>
+</head>
+<body>
+  <h1>syry ⚙️</h1>
+  <div id="editor_holder"></div>
+  <button id="submit">Speichern</button>
+  <p id="status"></p>
+  <h2>Namen aufnehmen</h2>
+  <p>syry versteht jemanden nicht? Person wählen, «Aufnehmen» drücken, dann am Kästchen den Knopf halten und den Namen so sagen, wie du ihn sagst.</p>
+  <select id="who"></select>
+  <button id="teach">Aufnehmen</button>
+  <p id="taught"></p>
+  <script>
+    const status = document.getElementById("status"), taught = document.getElementById("taught"), who = document.getElementById("who");
+    const json = async (url, body) => (await fetch(url, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    const editor = new JSONEditor(document.getElementById("editor_holder"), {
+      theme: "html", iconlib: null, ajax: true,
+      disable_edit_json: true, disable_properties: true, disable_collapse: true,
+      required_by_default: true, show_errors: "change",
+      schema: { $ref: "/schema.json" },
+    });
+    const load = async () => editor.setValue(await json("/config/get"));
+    editor.on("ready", load);
+    editor.on("change", () => { document.getElementById("submit").disabled = editor.validate().length > 0; });
+    document.getElementById("submit").addEventListener("click", async () => {
+      status.textContent = "…";
+      const r = await fetch("/config/set", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editor.getValue()) });
+      status.textContent = r.ok ? "gespeichert" : "Fehler: " + await r.text();
+    });
+    json("/people").then(names => names.forEach(name => who.add(new Option(name))));
+    document.getElementById("teach").addEventListener("click", async () => {
+      await json("/teach", { name: who.value });
+      const wait = setInterval(async () => {
+        const state = await json("/teach");
+        if (state.waiting) return taught.textContent = "Knopf halten und «" + state.name + "» sagen …";
+        clearInterval(wait);
+        taught.textContent = state.learned ? "gelernt: «" + state.learned + "» = " + state.name : "nichts verstanden, nochmals versuchen";
+        if (state.learned) load();
+      }, 500);
+    });
+  </script>
+  <footer>solved by <a href="https://problem.li">Problemli</a></footer>
+</body>
+</html>

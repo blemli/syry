@@ -1,40 +1,105 @@
 # syry
+
 *call by voice, offline*
 
-Hold a key, say a name, let go: the Yealink dials. Works on the Mac and in the desk box (Raspberry Pi 5).
+<img src="syry.svg" alt="syry" width="200pt">
 
-Vosk only listens for the names in Kurt's phonebook (plus `aliases.txt`), and it decodes while you talk, so the call goes out about 100 ms after you let go. A wrong guess just shows up on the phone's display; you only call if you lift the handset.
+## use
 
-## macOS
+1. plug in the purple cable, wait 30 seconds
+2. hold the button: the ring lights up
+3. say a name: "Anna Meier", "Meier Anna", "Anna", "Frau Meier", "Muster AG", "ruf Anna Meier an", "Meier Handy"
+4. let go: the ring flickers, the number is on the telephone. lift the handset and it calls
+5. the ring stays dark and nothing is on the telephone: it was not sure whom you meant. say it again
+6. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install -e .
-cp .env.example .env            # fill in phone + Kurt
-.venv/bin/syry model            # downloads the German Vosk model (~45 MB)
-.venv/bin/syry check            # which names are callable, which need an alias
-.venv/bin/syry run              # hold right Option, say a name, let go
-```
+## features
 
-On first run macOS asks for **Microphone** access, and the hotkey needs **Input Monitoring** (System Settings → Privacy & Security) for your terminal. Other key: `SYRY_HOTKEY=f13` in `.env`.
+names from kurt · swiss surnames respelled for a german ear (Waldvogel = "wald vogel") · teach it how you say a name · the 300 ms before the press count too · decides about 0.1 s after you let go · who you call often wins when two sound alike · settings in the browser, also over its own wifi · no cloud
 
-## Desk box (Raspberry Pi 5)
-
-Button between GPIO17 and GND (optional LED + resistor on GPIO27), USB mic.
+## develop
 
 ```bash
-git clone https://github.com/blemli/syry && cd syry
-./deploy/install-pi.sh          # venv, model, systemd service
-journalctl -u syry -f           # every press logs what it heard + latency
+gh repo clone blemli/syry && cd syry
+uv venv && uv pip install --python .venv -r requirements.txt
+.venv/bin/python syry.py            # no pi needed: button and ring pop up in the browser, the mac's microphone listens. right option key = the button
+.venv/bin/python admin/backend.py   # settings on http://localhost:8080
+.venv/bin/python phonebook.py       # what can be said for whom, and who needs teaching
+.venv/bin/python phone.py "anna meier"   # dial without talking
 ```
 
-## Everywhere
+every module is its own bench test: `ear.py` (what does it hear?), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`.
+without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the file (16 kHz mono) into the ear with every press.
 
-```bash
-syry run --keyboard --dry-run   # Enter instead of button/hotkey, don't dial
-syry call "anna meier"          # dial by name (closest match) or number, no mic
-syry contacts                   # the phonebook as syry sees it
-```
+## deploy
 
-**Names the model doesn't know:** compound surnames are split automatically (`waldvogel` → `wald vogel`). `syry check` lists the rest; add a line to `aliases.txt` spelling them with words it does know, e.g. `büel mann = Hans-Peter Bühlmann`.
+`git push`, then on the pi: `update`
 
-**Close calls:** names you call often win when two sound alike (Meier/Maier). So calls dialled by hand count too, point the phone's Action URL at the machine running syry: Yealink web UI → Features → Action URL → **Outgoing call**: `http://<ip>:8765/call?n=$remote`. Only one machine can receive it; on the other set `SYRY_HISTORY_PORT=0` and it logs its own dials.
+## maintain
+
+`ssh syry` (key only): `follow` · `errors` · `restart` · `status` · `update`
+
+## install
+
+fresh pi: [setup-raspberry.md](~/problemli/howto/setup-raspberry.md), then `/opt/syry/setup/setup.sh`. after that:
+
+1. http://syry.local: the address of the telephone and of kurt
+2. the phone's login, by hand: `~/.config/syry/config.json` gets `"phone_user"` and `"phone_password"`. then `./phone.py --trust`: this is my phone
+3. on the yealink's web page, Features → Remote Control → Action URI allow IP list: the pi's address. the first call asks on the phone's display, say yes
+4. the sticker: `ssh syry /opt/syry/.venv/bin/python /opt/syry/hotspot.py qr > sticker.svg`, print it 3 cm wide, stick it on the box
+
+## names
+
+syry only ever hears what is in kurt's phonebook, it cannot dial anything else. per person: first and last name in both orders, the first name alone (if nobody shares it), Herr/Frau and the last name, the firm. "ruf ... an" and "... anrufen" around it are fine.
+
+the german model does not know many swiss names. `swiss.py` spells them with words it does know, and tries what a swiss mouth makes of them (Bühlmann = "bühl mann" and "bühl me"). what it cannot spell, and whatever it keeps getting wrong, you teach: settings → "Namen aufnehmen", pick the person, hold the button and say the name your way. what the model heard becomes an "Übername". nicknames go there too ("mami"), also for a bare number.
+
+several numbers: the order in the settings decides, "Meier Handy / privat / Geschäft" picks one. kurt does not label the numbers yet, so syry guesses: 07x is a mobile, and of two alike the first is work. a `label="mobileWork"` on kurt's `<Telephone>` would end the guessing (`phonebook.KINDS`).
+
+## ring
+
+    solid       it listens
+    flickering  it thinks
+    dark        ready (or not sure whom you meant)
+    breathing   the settings wifi is open (10 minutes)
+    blinking a number, break, again: something is missing
+    2x  kurt does not answer (the names are the copy from last time)
+    3x  the telephone does not answer, or it is not the trusted one (`./phone.py --trust`)
+    4x  the microphone delivers nothing
+
+## telephone
+
+`https://<phone>/servlet?key=<number>` puts the number on the display. another model wants another url: `"dial_url"` in config.json, with `{phone}` and `{number}`.
+the yealink signs its own certificate, so syry is told once which one is its phone (`./phone.py --trust`) and gives the login to nobody else. the settings page has no login, so an address changed there is not enough: the same phone on a new address just works, another phone has to be entered over the settings wifi (somebody stands at the box) or trusted with `./phone.py --trust`.
+
+who gets called often wins when two names sound alike. so that calls dialled by hand count too: yealink web page → Features → Action URL → Outgoing call: `http://syry.local:8765/call?n=$remote` (`history.py`, only the phone of the settings is listened to).
+
+## settings wifi
+
+where the lan is not at hand: hold the button for 10 seconds and the pi's wifi becomes an access point for 10 minutes (`hotspot.py`, ssid = hostname, random password made once by `setup/install-hotspot.sh`). the sticker's qr code joins it, and the phone opens the settings by itself (captive portal: the hotspot's dns answers every name with the pi, `admin/backend.py` sends the phone's connectivity check to the settings page until it has saved once). no internet for the clients, and they reach nothing on the pi but the settings page. the radio is off otherwise.
+
+## wiring
+
+    button switch (NO)   pin 11 (GPIO17) and pin 9 (ground)
+    button ring +        pin 13 (GPIO27)
+    button ring -        pin 14 (ground)
+    microphone           usb, through the usb-c adapter
+
+the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor, no transistor. the poe hat sits on the same pins: if it does not pass them through, a stacking header goes in between.
+
+## parts
+
+Checked = received.
+
+- [ ] [Raspberry Pi 5, 2 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-5-2gb-entwicklungsboard-kit-47872500) CHF 86.- (a Pi 4 is fast enough too)
+- [ ] [Waveshare PoE HAT (F) for Raspberry Pi 5](https://www.galaxus.ch/de/s1/product/waveshare-raspberry-pi-5-poe-power-over-ethernet-hat-f-entwicklungsboard-kit-45371211) CHF 36.10 (802.3af/at)
+- [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
+- [ ] [USB-A plug to USB-C socket adapter, Hoco](https://www.galaxus.ch/de/s1/product/hoco-usb-a-stecker-auf-usb-c-buchse-adapter-usb-a-usb-c-usb-adapter-42978441) CHF 6.60 (the pi has no usb-c port for the microphone)
+- [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
+- [x] microSD card, 16 GB or more
+- [x] purple problemli patch cable, to a PoE port
+- [x] oak board (OBI)
+- [x] lamellos and wood glue
+- [x] anti-slip mat for the bottom
+- [x] 4 jumper wires
+- [ ] the qr sticker (see install)
