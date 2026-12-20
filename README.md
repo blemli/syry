@@ -99,7 +99,7 @@ Checked = received.
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
 - [x] [Wirewin patch cable Cat 6A S/FTP, 1 m, violett](https://alltron.ch/de/product/171815) CHF 6.75 (to a PoE port)
-- [x] oak board (OBI) CHF 20.-
+- [x] oak board, 18 mm (OBI) CHF 20.- (thicker than a 22 mm button's thread takes, the joy-it 11 mm: the button's hole gets a wider counterbore from the inside)
 - [x] lamellos and wood glue
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
