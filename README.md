@@ -98,11 +98,13 @@ Checked = received.
 - [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
-- [x] purple problemli patch cable, to a PoE port
+- [x] [Wirewin patch cable Cat 6A S/FTP, 1 m, violett](https://alltron.ch/de/product/171815) (to a PoE port. the page shows no price)
 - [x] oak board (OBI)
 - [x] lamellos and wood glue
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
+- [ ] [heat-shrink tubing, assortment](https://www.galaxus.ch/de/s4/product/bgs-schrumpfschlauch-sortiment-127x-schrumpfschlauch-22204816) CHF 7.50
+- [ ] gummi wire (silicone-insulated stranded wire), to lengthen the button's leads
 - [ ] the qr sticker (see install)
 
-Total CHF 241.25 for the seven parts with a price, of which CHF 36.65 are still to order (PoE+ HAT, stacking header, button). The cable, wood, glue, mat and wires came from the drawer and are not counted.
+Total CHF 248.75 for the eight parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The patch cable, gummi wire, wood, glue, mat and jumper wires have no price here and are not counted.
