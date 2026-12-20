@@ -14,11 +14,13 @@ echo "~~~ hotspot dns: every name resolves to the pi (captive portal -> the sett
 sudo mkdir -p /etc/NetworkManager/dnsmasq-shared.d
 printf 'no-resolv\naddress=/#/192.0.2.1\n' | sudo tee /etc/NetworkManager/dnsmasq-shared.d/$NAME-hotspot.conf
 
-echo "~~~ sudo without a password for the three commands hotspot.py needs, and for nothing else ~~~"
+echo "~~~ what the service may do as root: one script with six fixed words, and sudo without a password for that file alone ~~~"
 # raspberry pi os asks for the password at every sudo (seen on the 2026-12 image), and the service has nobody to type it
-printf '%s ALL=(root) NOPASSWD: /usr/bin/nmcli, /usr/sbin/nft, /usr/bin/ip, /usr/sbin/ip\n' "$USER" | sudo tee /etc/sudoers.d/$NAME-hotspot
+sudo install -o root -g root -m 755 setup/hotspot-root.sh /usr/local/sbin/$NAME-hotspot
+printf '%s ALL=(root) NOPASSWD: /usr/local/sbin/%s-hotspot\n' "$USER" "$NAME" | sudo tee /etc/sudoers.d/$NAME-hotspot
 sudo chmod 440 /etc/sudoers.d/$NAME-hotspot
 sudo visudo -cf /etc/sudoers.d/$NAME-hotspot
 
-echo "~~~ the ap connection (random password: ./hotspot.py qr > sticker.svg) ~~~"
+echo "~~~ the ap connection with a random password, and the sticker for the box: scp $NAME:sticker.svg . ~~~"
 .venv/bin/python3 hotspot.py ensure
+(umask 077; .venv/bin/python3 hotspot.py qr > ~/sticker.svg)

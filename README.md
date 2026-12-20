@@ -46,7 +46,7 @@ fresh pi: [setup-raspberry.md](~/problemli/howto/setup-raspberry.md), then `/opt
 1. http://syry.local: the address of the telephone and of kurt
 2. the phone's login, by hand: `~/.config/syry/config.json` gets `"phone_user"` and `"phone_password"`. then `./phone.py --trust`: this is my phone
 3. on the yealink's web page, Features → Remote Control → Action URI allow IP list: the pi's address. the first call asks on the phone's display, say yes
-4. the sticker: `ssh syry /opt/syry/.venv/bin/python /opt/syry/hotspot.py qr > sticker.svg`, print it 3 cm wide, stick it on the box
+4. the sticker: `scp syry:sticker.svg .`, print it 3 cm wide, stick it on the box
 
 ## names
 
@@ -76,7 +76,7 @@ who gets called often wins when two names sound alike. so that calls dialled by 
 
 ## settings wifi
 
-where the lan is not at hand: hold the button for 10 seconds and the pi's wifi becomes an access point for 10 minutes (`hotspot.py`, ssid = hostname, random password made once by `setup/install-hotspot.sh`). the sticker's qr code joins it, and the phone opens the settings by itself (captive portal: the hotspot's dns answers every name with the pi, `admin/backend.py` sends the phone's connectivity check to the settings page until it has saved once). no internet for the clients, and they reach nothing on the pi but the settings page. the radio is off otherwise.
+where the lan is not at hand: hold the button for 10 seconds and the pi's wifi becomes an access point for 10 minutes (`hotspot.py`, ssid = hostname, random password made once by `setup/install-hotspot.sh`). the sticker's qr code joins it, and the phone opens the settings by itself (captive portal: the hotspot's dns answers every name with the pi, `admin/backend.py` sends the phone's connectivity check to the settings page until it has saved once). no internet for the clients, and they reach nothing on the pi but the settings page. the radio is off otherwise. the service is not root: for the six things that need it there is `setup/hotspot-root.sh`, the only file it may sudo without the password.
 
 ## wiring
 

@@ -7,6 +7,8 @@ there is no lan. hold the button for 10 seconds, scan the qr code on the box, th
     window closes with "connected")
   - clients only reach dhcp, dns, http and ping on the pi, nothing else (no ssh)
   - the wifi radio is on only while the hotspot is open
+  - as root it does six fixed things and no more (setup/hotspot-root.sh). creating the connection and reading its password
+    ask for the sudo password: that is for the one who installs
 ./hotspot.py open [minutes] | close | status | ensure | qr > sticker.svg"""
 import io
 import os
@@ -31,24 +33,7 @@ PROBE_ADDRESS = "192.0.2.1"  # what every dns name resolves to on the hotspot (i
 URL = f"http://{ADDRESS}"
 MINUTES = 10
 UNTIL_FILE = os.path.expanduser(f"~/.cache/{socket.gethostname() if ON_PI else 'syry'}/hotspot_until")  # the close time survives a restart
-NFT_TABLE = CONNECTION
-NFT_RULES = f"""
-table inet {NFT_TABLE} {{
-  chain forward {{
-    type filter hook forward priority -10; policy accept;
-    iifname "{IFACE}" meta l4proto tcp reject with tcp reset
-    iifname "{IFACE}" reject
-    oifname "{IFACE}" reject
-  }}
-  chain input {{
-    type filter hook input priority -10; policy accept;
-    iifname "{IFACE}" udp dport {{ 53, 67, 5353 }} accept
-    iifname "{IFACE}" tcp dport {{ 53, 80 }} accept
-    iifname "{IFACE}" icmp type echo-request accept
-    iifname "{IFACE}" drop
-  }}
-}}
-"""
+ROOT = "/usr/local/sbin/" + CONNECTION  # setup/hotspot-root.sh: the one thing the service may sudo without a password
 
 _timer = None
 _just = False
@@ -66,6 +51,10 @@ def _run(*cmd, input=None, timeout=60):
     except (OSError, subprocess.TimeoutExpired) as e:
         ic(" ".join(cmd[:4]), e)
         return False, ""
+
+
+def _root(what, timeout=60):
+    return _run("sudo", "-n", ROOT, what, timeout=timeout)[0]
 
 
 def ssid():
@@ -95,6 +84,7 @@ def password():
 def ensure():
     """create the ap connection once: wpa2 only, 2.4 GHz, shared ipv4 (nm runs dhcp + dns), no ipv6, never on its own"""
     if exists() or not ON_PI: return
+    if not sys.stdin.isatty(): raise RuntimeError("the wifi connection is not there yet: setup/install-hotspot.sh")  # sudo would ask
     alphabet = "abcdefghjkmnpqrstuvwxyz23456789"  # no 0/o 1/l/i: typed from the sticker if the qr code is not scanned
     psk = "".join(secrets.choice(alphabet) for _ in range(10))
     ok, _ = _run("sudo", "nmcli", "con", "add", "type", "wifi", "ifname", IFACE, "con-name", CONNECTION, "autoconnect", "no",
@@ -131,13 +121,10 @@ def open(minutes=MINUTES):
     _just = True
     with _lock:
         ensure()
-        ok, _ = _run("sudo", "nft", "-f", "-", input=f"table inet {NFT_TABLE}\ndelete table inet {NFT_TABLE}\n{NFT_RULES}")
-        if not ok: raise RuntimeError("the firewall rules failed")
-        _run("sudo", "nmcli", "radio", "wifi", "on")
-        ok = device_ready() and _run("sudo", "nmcli", "con", "up", CONNECTION, timeout=90)[0]
-        if not ok:
+        if not _root("firewall"): raise RuntimeError("the firewall rules failed")
+        _root("radio-on")
+        if not (device_ready() and _root("up", timeout=90)):
             close(); raise RuntimeError("the wifi could not be started")
-        _run("sudo", "ip", "addr", "add", f"{PROBE_ADDRESS}/32", "dev", IFACE)  # gone again with the connection
         until = time.time() + minutes * 60
         os.makedirs(os.path.dirname(UNTIL_FILE), exist_ok=True)
         io.open(UNTIL_FILE, "w").write(str(until))
@@ -150,11 +137,11 @@ def close():
     global _timer
     with _lock:
         if _timer: _timer.cancel(); _timer = None
-        if exists() and active(): _run("sudo", "nmcli", "con", "down", CONNECTION)
-        _run("sudo", "nft", "delete", "table", "inet", NFT_TABLE)
+        if exists() and active(): _root("down")
+        _root("no-firewall")
         others = [l for l in _run("nmcli", "-t", "-f", "NAME,TYPE", "con", "show", "--active")[1].splitlines()
                   if l.endswith(":802-11-wireless") and not l.startswith(CONNECTION + ":")]
-        if not others: _run("sudo", "nmcli", "radio", "wifi", "off")
+        if not others: _root("radio-off")
         try: os.remove(UNTIL_FILE)
         except OSError: pass
         ic("closed")
