@@ -33,6 +33,7 @@ def main():
         light.solid()
         ear.listen(since=0.3)                 # the last 300 ms before the press count too
         button.wait_for_release()
+        if hotspot.just_opened(): continue    # that was the long hold, not a name
         light.pulse()
         if teacher.is_waiting():              # the settings page asked: remember how this name sounds
             teacher.learn(ear.heard_freely())

@@ -25,8 +25,8 @@ cd /opt/$NAME && source .venv/bin/activate
 EOF
 printf '\n  %s by Problemli\n  >> %s <<\n\n  follow · errors · restart · status · update\n\n' "$NAME" "$SLOGAN" | sudo tee /etc/motd
 
-echo "~~~ settings hotspot ~~~"
-setup/install-hotspot.sh
-
 echo "~~~ install ~~~"
 setup/install-$NAME.sh
+
+echo "~~~ settings hotspot ~~~"
+setup/install-hotspot.sh   # after the install: it needs the venv

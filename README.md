@@ -85,14 +85,15 @@ where the lan is not at hand: hold the button for 10 seconds and the pi's wifi b
     button ring -        pin 14 (ground)
     microphone           usb, through the usb-c adapter
 
-the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor, no transistor. the poe hat sits on the same pins: if it does not pass them through, a stacking header goes in between.
+the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor, no transistor. the poe hat covers the pin header, so the four wires sit on an extra tall stacking header between pi and hat.
 
 ## parts
 
 Checked = received.
 
-- [ ] [Raspberry Pi 5, 2 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-5-2gb-entwicklungsboard-kit-47872500) CHF 86.- (a Pi 4 is fast enough too)
-- [ ] [Waveshare PoE HAT (F) for Raspberry Pi 5](https://www.galaxus.ch/de/s1/product/waveshare-raspberry-pi-5-poe-power-over-ethernet-hat-f-entwicklungsboard-kit-45371211) CHF 36.10 (802.3af/at)
+- [ ] [Raspberry Pi 4 Model B, 2 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-2g-model-b-entwicklungsboard-kit-11267870) CHF 102.55 (the small speech model needs little: 2 GB is plenty)
+- [ ] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
+- [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
 - [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
 - [ ] [USB-A plug to USB-C socket adapter, Hoco](https://www.galaxus.ch/de/s1/product/hoco-usb-a-stecker-auf-usb-c-buchse-adapter-usb-a-usb-c-usb-adapter-42978441) CHF 6.60 (the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90

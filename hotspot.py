@@ -51,6 +51,7 @@ table inet {NFT_TABLE} {{
 """
 
 _timer = None
+_just = False
 _lock = threading.RLock()  # open() calls close() on failure
 
 
@@ -126,6 +127,8 @@ def _schedule(seconds):
 
 def open(minutes=MINUTES):
     """firewall first, then radio + ap. raises on failure"""
+    global _just
+    _just = True
     with _lock:
         ensure()
         ok, _ = _run("sudo", "nft", "-f", "-", input=f"table inet {NFT_TABLE}\ndelete table inet {NFT_TABLE}\n{NFT_RULES}")
@@ -168,6 +171,13 @@ def resume():
 
 def is_open():
     return _until() > time.time()
+
+
+def just_opened():
+    """true once after open(): the long hold that opened it is not also a press for something else"""
+    global _just
+    was, _just = _just, False
+    return was
 
 
 @click.command(help=__doc__)
