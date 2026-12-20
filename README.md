@@ -113,3 +113,17 @@ Checked = received.
 - [ ] the qr sticker (see install)
 
 Total CHF 275.50 for the ten parts with a price, of which CHF 44.15 are still to come (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi cord, glue, mat and jumper wires have no price here and are not counted.
+
+## todo
+
+- [ ] on the pi: `update` (the short settings texts)
+- [ ] on the pi: `phone_user` and `phone_password` into `~/.config/syry/config.json`, the phone's address on http://syry.local, then `./phone.py --trust`
+- [ ] yealink: the pi into the Action URI allow list, and the Action URL for outgoing calls (see telephone)
+- [ ] first real call: does `servlet?key=` put the number on this yealink's display?
+- [ ] a real swiss voice through the real microphone, and teach the names it misses
+- [ ] hold the button for 10 seconds on the pi: does the settings wifi open, does the phone show the page?
+- [ ] `scp syry:sticker.svg .`, print, stick it on
+- [ ] the button is here: measure the ring's current on pin 1 before it goes to pin 13 (a pin gives 16 mA at most)
+- [ ] order the PoE+ HAT and the stacking header, check first that the hat's four PoE pins still reach with the header in between
+- [ ] kurt: a `label` on every `<Telephone>`, so "privat" and "Geschäft" are no guess
+- [ ] git: take `.syry.py.swp` out of the history (rewrite main, force-push)
