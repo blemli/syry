@@ -2,16 +2,16 @@
   "type": "object",
   "options": {"compact": true},
   "properties": {
-    "phone": {"type": "string", "title": "Telefon", "description": "Adresse des Yealink, z.B. 192.168.1.50. ein anderes Telefon (nicht bloss eine neue Adresse) über das Einstellungs-WLAN eintragen: Knopf 10 Sekunden halten", "default": "", "maxLength": 100, "pattern": "^[A-Za-z0-9.:-]*$"},
-    "kurt": {"type": "string", "title": "Telefonbuch", "description": "wo Kurt das Telefonbuch hinlegt", "default": "http://kurt.local:8000/phonebook.xml", "maxLength": 200, "pattern": "^https?://[^\\s]+$"},
-    "sure": {"type": "number", "format": "range", "title": "Sicherheit", "description": "wie sicher syry sein muss, bevor es wählt. höher = wählt seltener falsch, versteht dafür öfter nichts", "default": 0.6, "minimum": 0.3, "maximum": 0.95, "multipleOf": 0.05},
-    "numbers": {"type": "array", "format": "table", "title": "Reihenfolge der Nummern", "description": "die oberste, die jemand hat, wird gewählt. «Anna Handy», «Anna privat» oder «Anna Geschäft» wählt gezielt",
+    "phone": {"type": "string", "title": "Telefon", "description": "Adresse des Yealink", "default": "", "maxLength": 100, "pattern": "^[A-Za-z0-9.:-]*$"},
+    "kurt": {"type": "string", "title": "Telefonbuch", "description": "Adresse von Kurt", "default": "http://kurt.local:8000/phonebook.xml", "maxLength": 200, "pattern": "^https?://[^\\s]+$"},
+    "sure": {"type": "number", "format": "range", "title": "Sicherheit", "description": "höher: seltener falsch, öfter nichts", "default": 0.6, "minimum": 0.3, "maximum": 0.95, "multipleOf": 0.05},
+    "numbers": {"type": "array", "format": "table", "title": "Reihenfolge der Nummern", "description": "die oberste gewinnt",
       "minItems": 4, "maxItems": 4, "default": ["phoneWork", "phonePrivate", "mobileWork", "mobilePrivate"],
       "items": {"type": "string", "title": "Nummer", "enum": ["phoneWork", "phonePrivate", "mobileWork", "mobilePrivate"], "options": {"enum_titles": ["Geschäft", "Privat", "Handy Geschäft", "Handy privat"]}}},
-    "aliases": {"type": "array", "format": "table", "title": "Übernamen", "description": "was man auch noch sagen kann: Spitznamen, oder Namen, die syry falsch versteht (unten aufnehmen)", "default": [], "maxItems": 500,
+    "aliases": {"type": "array", "format": "table", "title": "Übernamen", "description": "was man auch sagen kann", "default": [], "maxItems": 500,
       "items": {"type": "object", "title": "Übername", "properties": {
         "say": {"type": "string", "title": "gesagt", "maxLength": 80},
-        "means": {"type": "string", "title": "gemeint (Name wie im Telefonbuch, oder eine Nummer)", "maxLength": 80}}}}
+        "means": {"type": "string", "title": "gemeint (Name oder Nummer)", "maxLength": 80}}}}
   },
   "additionalProperties": false
 }
