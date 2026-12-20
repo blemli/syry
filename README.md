@@ -99,7 +99,7 @@ Checked = received.
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
 - [x] [Wirewin patch cable Cat 6A S/FTP, 1 m, violett](https://alltron.ch/de/product/171815) (to a PoE port. the page shows no price)
-- [x] oak board (OBI)
+- [x] oak board (OBI) CHF 20.-
 - [x] lamellos and wood glue
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
@@ -107,4 +107,4 @@ Checked = received.
 - [ ] gummi wire (silicone-insulated stranded wire), to lengthen the button's leads
 - [ ] the qr sticker (see install)
 
-Total CHF 248.75 for the eight parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The patch cable, gummi wire, wood, glue, mat and jumper wires have no price here and are not counted.
+Total CHF 268.75 for the nine parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The patch cable, gummi wire, glue, mat and jumper wires have no price here and are not counted.
