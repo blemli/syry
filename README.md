@@ -104,3 +104,5 @@ Checked = received.
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
 - [ ] the qr sticker (see install)
+
+Total CHF 217.35 for the six parts with a price, of which CHF 36.65 are still to order (PoE+ HAT, stacking header, button). The card, cable, wood, glue, mat and wires came from the drawer and are not counted.
