@@ -14,5 +14,11 @@ echo "~~~ hotspot dns: every name resolves to the pi (captive portal -> the sett
 sudo mkdir -p /etc/NetworkManager/dnsmasq-shared.d
 printf 'no-resolv\naddress=/#/192.0.2.1\n' | sudo tee /etc/NetworkManager/dnsmasq-shared.d/$NAME-hotspot.conf
 
+echo "~~~ sudo without a password for the three commands hotspot.py needs, and for nothing else ~~~"
+# raspberry pi os asks for the password at every sudo (since trixie), and the service has nobody to type it
+printf '%s ALL=(root) NOPASSWD: /usr/bin/nmcli, /usr/sbin/nft, /usr/bin/ip, /usr/sbin/ip\n' "$USER" | sudo tee /etc/sudoers.d/$NAME-hotspot
+sudo chmod 440 /etc/sudoers.d/$NAME-hotspot
+sudo visudo -cf /etc/sudoers.d/$NAME-hotspot
+
 echo "~~~ the ap connection (random password: ./hotspot.py qr > sticker.svg) ~~~"
 .venv/bin/python3 hotspot.py ensure
