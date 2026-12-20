@@ -92,7 +92,7 @@ the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor,
 Checked = received.
 
 - [x] [Raspberry Pi 4 Model B, 4 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-4gb-model-b-entwicklungsboard-kit-11267867) CHF 127.10
-- [ ] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
+- [x] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
 - [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
 - [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
 - [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
@@ -104,7 +104,7 @@ Checked = received.
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
 - [ ] [heat-shrink tubing, assortment](https://www.galaxus.ch/de/s4/product/bgs-schrumpfschlauch-sortiment-127x-schrumpfschlauch-22204816) CHF 7.50
-- [ ] gummi wire (silicone-insulated stranded wire), to lengthen the button's leads
+- [ ] gummi cord (elastic), the microphone hangs in it: the box passes no knocks on to it, the button's click included
 - [ ] the qr sticker (see install)
 
-Total CHF 275.50 for the ten parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi wire, glue, mat and jumper wires have no price here and are not counted.
+Total CHF 275.50 for the ten parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi cord, glue, mat and jumper wires have no price here and are not counted.
