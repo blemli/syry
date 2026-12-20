@@ -8,7 +8,7 @@
 
 1. plug in the purple cable, wait 30 seconds
 2. hold the button: the ring lights up
-3. say a name: "Anna Meier", "Meier Anna", "Anna", "Frau Meier", "Muster AG", "ruf Anna Meier an", "Meier Handy"
+3. say a name: "Anna Meier", "Meier Anna", "Anna", "Frau Meier", "Muster AG", "ruf Anna Meier an", "Anna Handy"
 4. let go: the ring flickers, the number is on the telephone. lift the handset and it calls
 5. the ring stays dark and nothing is on the telephone: it was not sure whom you meant. say it again
 6. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
@@ -54,7 +54,7 @@ syry only ever hears what is in kurt's phonebook, it cannot dial anything else. 
 
 the german model does not know many swiss names. `swiss.py` spells them with words it does know, and tries what a swiss mouth makes of them (Bühlmann = "bühl mann" and "bühl me"). what it cannot spell, and whatever it keeps getting wrong, you teach: settings → "Namen aufnehmen", pick the person, hold the button and say the name your way. what the model heard becomes an "Übername". nicknames go there too ("mami"), also for a bare number.
 
-several numbers: the order in the settings decides, "Meier Handy / privat / Geschäft" picks one. kurt does not label the numbers yet, so syry guesses: 07x is a mobile, and of two alike the first is work. a `label="mobileWork"` on kurt's `<Telephone>` would end the guessing (`phonebook.KINDS`).
+several numbers: the order in the settings decides, "Anna Handy / privat / Geschäft" picks one. kurt does not label the numbers yet, so syry guesses: 07x is a mobile, and of two alike the first is work. a `label="mobileWork"` on kurt's `<Telephone>` would end the guessing (`phonebook.KINDS`).
 
 ## ring
 
@@ -95,7 +95,7 @@ Checked = received.
 - [ ] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
 - [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
 - [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
-- [ ] [USB-A plug to USB-C socket adapter, Hoco](https://www.galaxus.ch/de/s1/product/hoco-usb-a-stecker-auf-usb-c-buchse-adapter-usb-a-usb-c-usb-adapter-42978441) CHF 6.60 (the pi has no usb-c port for the microphone)
+- [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] microSD card, 16 GB or more
 - [x] purple problemli patch cable, to a PoE port

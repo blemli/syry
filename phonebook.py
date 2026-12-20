@@ -22,7 +22,7 @@ from config import config
 CACHE = os.path.expanduser("~/.cache/syry/phonebook.xml")  # kurt away: the copy from last time
 EVERY = 600                                                # seconds between two looks at kurt
 KINDS = ["phoneWork", "phonePrivate", "mobileWork", "mobilePrivate"]  # kurt's names for them, in kurt's order
-SAID = {"handy": "mobile", "natel": "mobile", "mobil": "mobile", "privat": "Private", "geschäft": "Work", "büro": "Work"}  # "meier handy"
+SAID = {"handy": "mobile", "natel": "mobile", "mobil": "mobile", "privat": "Private", "geschäft": "Work", "büro": "Work"}  # "anna handy"
 FIRMS = {"gmbh", "ag", "sa", "sarl", "kg", "kig", "co", "verein", "stiftung", "genossenschaft"}
 MOBILE = re.compile(r"(\+41|0041|0)7[4-9]")
 NUMBER = re.compile(r"[+\d][\d\s/()-]+")
