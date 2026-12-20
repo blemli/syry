@@ -1,10 +1,10 @@
 click==8.2.1
-faster_whisper==1.1.1
-keyboard==0.13.5
-llm==0.31
 lxml==6.1.0
-pyaudio==0.2.14
 python-dotenv==1.2.2
 Requests==2.33.0
-torch==2.13.0
 urllib3==2.8.0
+vosk==0.3.45
+sounddevice==0.5.1
+pynput==1.7.7; sys_platform == 'darwin'
+gpiozero==2.0.1; sys_platform == 'linux'
+lgpio==0.2.2.0; sys_platform == 'linux' and platform_machine == 'aarch64'
