@@ -91,7 +91,7 @@ the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor,
 
 Checked = received.
 
-- [x] Raspberry Pi 4 Model B, 4 GB (the small speech model needs little: [2 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-2g-model-b-entwicklungsboard-kit-11267870), CHF 102.55, is plenty)
+- [x] [Raspberry Pi 4 Model B, 4 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-4gb-model-b-entwicklungsboard-kit-11267867) CHF 127.10
 - [ ] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
 - [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
 - [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
