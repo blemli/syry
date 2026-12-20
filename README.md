@@ -85,7 +85,7 @@ where the lan is not at hand: hold the button for 10 seconds and the pi's wifi b
     button ring -        pin 14 (ground)
     microphone           usb, through the usb-c adapter
 
-the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor, no transistor. the poe hat covers the pin header, so the four wires sit on an extra tall stacking header between pi and hat.
+the ring of the daier button is made for 12 V and the pin gives 3.3 V: how bright that is shows when the button is here. too dark: the joy-it BUTTON22B-M-RD (CHF 9.70, ring for 3 to 8 V) lights from the pin as it is. the poe hat covers the pin header, so the four wires sit on an extra tall stacking header between pi and hat.
 
 ## parts
 
@@ -94,7 +94,7 @@ Checked = received.
 - [x] [Raspberry Pi 4 Model B, 4 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-4gb-model-b-entwicklungsboard-kit-11267867) CHF 127.10
 - [x] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
 - [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
-- [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70, ordered 20.12.2026 (22 mm hole through at most 11 mm of wood: a thicker board gets a wider counterbore from the inside. head 24.8 mm, 40 mm deep, momentary = "M", red ring 3-8 V, IP65, cable with plug included)
+- [ ] [Daier push button, 22 mm, stainless steel, LED ring](https://www.galaxus.ch/de/s4/product/daier-taster-schalter-taster-65699453) CHF 18.90, ordered 20.12.2026 (22 mm hole, IP65, cable with plug included. it has to be the momentary kind. the ring is made for 12 V: see wiring)
 - [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
@@ -107,4 +107,4 @@ Checked = received.
 - [ ] gummi cord (elastic), the microphone hangs in it: the box passes no knocks on to it, the button's click included
 - [ ] the qr sticker (see install)
 
-Total CHF 275.50 for the ten parts with a price, of which CHF 44.15 are still to order (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi cord, glue, mat and jumper wires have no price here and are not counted.
+Total CHF 284.70 for the ten parts with a price, of which CHF 53.35 are still to come (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi cord, glue, mat and jumper wires have no price here and are not counted.
