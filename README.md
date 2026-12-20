@@ -97,7 +97,7 @@ Checked = received.
 - [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70 (22 mm hole, momentary = "M", red ring 3-8 V, IP65, 40 mm deep, cable with plug included)
 - [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
-- [x] microSD card, 16 GB or more
+- [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
 - [x] purple problemli patch cable, to a PoE port
 - [x] oak board (OBI)
 - [x] lamellos and wood glue
@@ -105,4 +105,4 @@ Checked = received.
 - [x] 4 jumper wires
 - [ ] the qr sticker (see install)
 
-Total CHF 217.35 for the six parts with a price, of which CHF 36.65 are still to order (PoE+ HAT, stacking header, button). The card, cable, wood, glue, mat and wires came from the drawer and are not counted.
+Total CHF 241.25 for the seven parts with a price, of which CHF 36.65 are still to order (PoE+ HAT, stacking header, button). The cable, wood, glue, mat and wires came from the drawer and are not counted.
