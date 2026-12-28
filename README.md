@@ -80,17 +80,12 @@ where the lan is not at hand: hold the button for 10 seconds and the pi's wifi b
 
 ## wiring
 
-    button, the two blue leads   pin 11 (GPIO17) and pin 9 (ground)
+    button, blue (NO)            pin 11 (GPIO17)
+    button, green (COM)          pin 9 (ground)
     button ring, red             pin 13 (GPIO27)
     button ring, black           pin 14 (ground)
-    button, the two yellow       nowhere (they open when pressed)
+    button, yellow (NC)          nowhere (it opens when pressed)
     microphone                   usb, through the usb-c adapter
-
-the ring is made for 3 to 8 V and gets 3.3 V straight from the pin: no resistor, no transistor. the poe hat covers the pin header, so the four wires sit on an extra tall stacking header between pi and hat.
-
-the button's contact wants at least 5 mA (datasheet), the pi's own pull-up lets far less through. it gets missed presses one day: 560 ohm between pin 1 (3.3 V) and pin 11.
-
-the oak is 18 mm and the button's thread (M22x1) holds at most 11 mm: a 22 mm hole through, and from the inside a counterbore at least 7 mm deep and 35 mm wide (the nut is 25 mm across its flats, and wants turning).
 
 ## parts
 
@@ -98,8 +93,8 @@ Checked = received.
 
 - [x] [Raspberry Pi 4 Model B, 4 GB](https://www.galaxus.ch/de/s1/product/raspberry-pi-4-4gb-model-b-entwicklungsboard-kit-11267867) CHF 127.10
 - [x] [Raspberry Pi PoE+ HAT](https://www.galaxus.ch/de/s1/product/raspberry-pi-poe-hat-entwicklungsboard-zubehoer-8772361) CHF 21.90 (for the Pi 3B+ and 4, 802.3af/at)
-- [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the four wires go onto this, under the hat)
-- [ ] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70, ordered 20.12.2026 (momentary = "M", red ring 3-8 V, IP65, head 24.8 mm, 40 mm deep, cable with plug included)
+- [ ] [stacking header 2x20, extra tall](https://www.galaxus.ch/de/s1/product/play-zone-stacking-header-for-raspberry-pi-b-2x20-extra-tall-header-elektronikkabel-stecker-5997938) CHF 5.05 (the hat covers the pins: the five wires go onto this, under the hat)
+- [x] [Joy-it BUTTON22B-M-RD](https://www.galaxus.ch/de/s4/product/joy-it-button22b-m-rd-tastschalter-250-vac-3-a-1-x-ausein-ik10-ip67-tastend-1-st-schalter-taster-21607598) CHF 9.70, ordered 20.12.2026 (momentary = "M", red ring 3-8 V, IP65, head 24.8 mm, 40 mm deep, cable with plug included)
 - [x] [Satechi USB-A to USB-C adapter](https://www.galaxus.ch/de/s1/product/satechi-usb-a-usb-c-usb-a-usb-c-usb-adapter-12499334) CHF 6.70 (EAN 879961008093. the pi has no usb-c port for the microphone)
 - [x] [Sennheiser XS Lav USB-C](https://www.galaxus.ch/de/s1/product/sennheiser-xs-lav-usb-c-mikrofon-23128803) CHF 46.90
 - [x] [SanDisk Extreme microSDHC, 32 GB](https://www.galaxus.ch/de/s1/product/sandisk-extreme-uhs-i-v30-32-gb-microsdhc-u3-uhs-i-speicherkarte-6405532) CHF 23.90
@@ -108,11 +103,12 @@ Checked = received.
 - [x] lamellos and wood glue
 - [x] anti-slip mat for the bottom
 - [x] 4 jumper wires
+- [ ] a fifth jumper wire and a 560 ohm resistor (see wiring)
 - [ ] [heat-shrink tubing, assortment](https://www.galaxus.ch/de/s4/product/bgs-schrumpfschlauch-sortiment-127x-schrumpfschlauch-22204816) CHF 7.50
-- [ ] gummi cord (elastic), the microphone hangs in it: the box passes no knocks on to it, the button's click included
+- [x] gummi cord (elastic), the microphone hangs in it: the box passes no knocks on to it, the button's click included
 - [ ] the qr sticker (see install)
 
-Total CHF 275.50 for the ten parts with a price, of which CHF 44.15 are still to come (PoE+ HAT, stacking header, button, heat-shrink tubing). The gummi cord, glue, mat and jumper wires have no price here and are not counted.
+Total CHF 275.50 for the ten parts with a price, of which CHF 34.45 are still to come (PoE+ HAT, stacking header, heat-shrink tubing). The gummi cord, glue, mat, jumper wires and resistor have no price here and are not counted.
 
 ## todo
 
