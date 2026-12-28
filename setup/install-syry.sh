@@ -8,7 +8,7 @@ echo "~~~ python packages ~~~"
 ~/.local/bin/uv pip install --python .venv -r requirements.txt
 
 echo "~~~ speech model (45 MB, once) ~~~"
-.venv/bin/python3 -c "import ear; ear.download()"
+.venv/bin/python3 -c "import microphone; microphone.download()"
 
 echo "~~~ services ~~~"
 SERVICES=$(cd setup && ls *.service)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """the microphone always listens into a small buffer. vosk turns what was said while the button was held into words.
-./ear.py = bench test: hold enter, speak, read what it heard. ./ear.py anna meier "hans muster" = only these can be heard"""
+./microphone.py = bench test: hold enter, speak, read what it heard. ./microphone.py anna meier "hans muster" = only these can be heard"""
 import collections
 import json
 import os

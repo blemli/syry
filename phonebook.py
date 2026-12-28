@@ -14,7 +14,7 @@ import click
 import defusedxml.ElementTree as ET  # kurt's xml comes over the network: no entity tricks
 import requests
 from icecream import ic
-import ear
+import microphone
 import history
 import swiss
 from config import config
@@ -47,7 +47,7 @@ def open():
 
 
 def find(heard):
-    """the one who was meant, if the ear is sure enough. heard: per utterance [(words, score), ...]"""
+    """the one who was meant, if the model is sure enough. heard: per utterance [(words, score), ...]"""
     often = history.weights()
     best = None
     for guesses in heard:
@@ -99,10 +99,10 @@ def _rank(guesses, often):
 
 
 def refresh():
-    """kurt's names -> everything that can be said -> the ear expects exactly that"""
+    """kurt's names -> everything that can be said -> the microphone expects exactly that"""
     global people, phrases, unsayable, unclear, _made_from
     people = parse(fetch())
-    words = ear.vocabulary()
+    words = microphone.vocabulary()
     ways = collections.defaultdict(list)  # phrase -> [(how direct, whom)]
     unsayable = {}
 
@@ -135,7 +135,7 @@ def refresh():
         same = len({_first_number(whom) for whom in closest}) == 1 or len({normal(getattr(whom, "person", "") or whom.name) for whom in closest}) == 1
         if same: phrases[phrase] = closest[0]  # one number, or kurt has the same person twice: the first entry
         else: unclear[phrase] = sorted({whom.name for whom in closest})
-    ear.expect(_everything_sayable())
+    microphone.expect(_everything_sayable())
     _made_from = _source()
     ic(len(people), len(phrases), unsayable, unclear)
 

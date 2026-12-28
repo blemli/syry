@@ -3,7 +3,7 @@
 import click
 from icecream import ic
 from hardware import button
-import ear
+import microphone
 import history
 import hotkey
 import hotspot
@@ -22,23 +22,23 @@ def mood():
 
 @click.command(help=__doc__)
 def main():
-    ear.open()                                # the microphone listens always, into a small buffer
+    microphone.open()                         # the microphone listens always, into a small buffer
     phonebook.open()                          # kurt's names, asked again every 10 minutes
     phone.keep_warm()
-    history.open_ear()                        # the yealink tells whom it called: they win when two names sound alike
+    history.listen()                          # the yealink tells whom it called: they win when two names sound alike
     button.when_held = hotspot.open           # held for 10 seconds: wifi for the settings page (qr code on the box)
     while True:
         light.idle(mood)
         button.wait_for_press()
         light.solid()
-        ear.listen(since=0.3)                 # the last 300 ms before the press count too
+        microphone.listen(since=0.3)          # the last 300 ms before the press count too
         button.wait_for_release()
         if hotspot.just_opened(): continue    # that was the long hold, not a name
         light.pulse()
         if teacher.is_waiting():              # the settings page asked: remember how this name sounds
-            teacher.learn(ear.heard_freely())
+            teacher.learn(microphone.heard_freely())
             continue
-        who = phonebook.find(ear.heard())
+        who = phonebook.find(microphone.heard())
         ic(who)
         if who:
             phone.dial(phonebook.dialable(who.number))

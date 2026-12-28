@@ -99,8 +99,8 @@ def sound(word):
 @click.command(help=__doc__)
 @click.argument("names", nargs=-1)
 def main(names):
-    import ear
-    for name in names: print(name, "->", spellings(name.lower(), ear.vocabulary()) or "no idea: teach it in the settings")
+    import microphone
+    for name in names: print(name, "->", spellings(name.lower(), microphone.vocabulary()) or "no idea: teach it in the settings")
 
 
 if __name__ == "__main__":

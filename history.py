@@ -72,7 +72,7 @@ class Server(ThreadingHTTPServer):
         socketserver.TCPServer.server_bind(self)
 
 
-def open_ear():
+def listen():
     """listen for the yealink's reports"""
     threading.Thread(target=Server(("0.0.0.0", PORT), Listener).serve_forever, daemon=True).start()
 
