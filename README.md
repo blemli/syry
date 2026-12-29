@@ -12,7 +12,7 @@
 4. let go: the ring flickers, the number is on the telephone. lift the handset and it calls
 5. the ring stays dark and nothing is on the telephone: it was not sure whom you meant. say it again
 6. somebody new in cashctrl: click the button three times, the ring flickers while kurt fetches the names
-7. hands full: click four times, the ring glows. now the telephone calls right away, on its loudspeaker. four clicks again, or midnight, and it is off
+7. hands full: click four times (or settings → "Lautsprecher"), the ring glows. now the telephone calls right away, on its loudspeaker. four clicks again, or midnight, and it is off
 8. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
 
 ## features

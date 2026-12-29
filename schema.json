@@ -4,6 +4,7 @@
   "properties": {
     "phone": {"type": "string", "title": "Telefon", "description": "Adresse des Yealink", "default": "", "maxLength": 100, "pattern": "^[A-Za-z0-9.:-]*$"},
     "kurt": {"type": "string", "title": "Telefonbuch", "description": "Adresse von Kurt", "default": "http://kurt.local:8000/phonebook.xml", "maxLength": 200, "pattern": "^https?://[^\\s]+$"},
+    "loudspeaker": {"type": "boolean", "format": "checkbox", "title": "Lautsprecher", "description": "ruft sofort an, ohne Hörer. bis Mitternacht, oder vier Klicks am Knopf", "default": false},
     "sure": {"type": "number", "format": "range", "title": "Sicherheit", "description": "höher: seltener falsch, öfter nichts", "default": 0.6, "minimum": 0.3, "maximum": 0.95, "multipleOf": 0.05},
     "numbers": {"type": "array", "format": "table", "title": "Reihenfolge der Nummern", "description": "die oberste gewinnt",
       "minItems": 4, "maxItems": 4, "default": ["phoneWork", "phonePrivate", "mobileWork", "mobilePrivate"],

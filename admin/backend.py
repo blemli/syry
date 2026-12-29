@@ -10,7 +10,7 @@ from icecream import ic
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from config import SCHEMA, config, remember
-import phone, phonebook, recordings, teacher
+import loudspeaker, phone, phonebook, recordings, teacher
 
 app = flask.Flask(__name__)
 app.json.sort_keys = False  # keep the field order of the schema
@@ -83,7 +83,7 @@ def schema():
 
 @app.route("/config/get")
 def config_get():
-    return flask.jsonify({key: config()[key] for key in FIELDS})
+    return flask.jsonify({**{key: config()[key] for key in FIELDS}, "loudspeaker": loudspeaker.is_on()})  # yesterday's is off
 
 
 @app.route("/config/set", methods=["POST"])
@@ -95,6 +95,7 @@ def config_set():
     before, old = config()["phone"], config()
     ic("settings saved", [key for key in FIELDS if key in new and new[key] != old[key]], hotspot_client())
     remember(**{key: new[key] for key in FIELDS if key in new})  # only the editable fields
+    if "loudspeaker" in new and new["loudspeaker"] != loudspeaker.is_on(): loudspeaker.switch(new["loudspeaker"])  # until midnight
     if hotspot_client():
         signed_in[flask.request.remote_addr] = time.time()  # from now on this phone's probes say "online"
         if config()["phone"] != before: trust_new_phone()
