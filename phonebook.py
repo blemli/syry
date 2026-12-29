@@ -10,10 +10,12 @@ import threading
 import time
 import io
 import unicodedata
+from urllib.parse import urljoin
 import click
 import defusedxml.ElementTree as ET  # kurt's xml comes over the network: no entity tricks
 import requests
 from icecream import ic
+from logli import error, warning
 import microphone
 import history
 import swiss
@@ -57,6 +59,13 @@ def find(heard):
         if best and best[1] != ranked[0][1]: return None  # two different people in one breath
         best = max(best or ranked[0], ranked[0], key=lambda r: r[0])
     return best[1] if best and best[0] >= config()["sure"] else None
+
+
+def renew():
+    """three clicks: kurt asks cashctrl now (his /refresh), then his names are read again"""
+    try: _direct.get(urljoin(config()["kurt"], "/refresh"), timeout=20).raise_for_status()
+    except Exception as e: warning("kurt", e)
+    refresh()
 
 
 def understand(words):
@@ -126,7 +135,7 @@ def refresh():
         means = alias.get("means", "").strip()
         whom = Who(alias["say"], means) if NUMBER.fullmatch(means) else by_name.get(normal(means))
         if whom: add(0, alias["say"], whom)
-        else: ic("alias for nobody", alias)
+        else: warning("alias for nobody", alias)
     unsayable = {name: sorted(missing) for name, missing in unsayable.items() if not any(whom.name == name for said in ways.values() for rank, whom in said if rank <= 1)}
 
     phrases, unclear = {}, {}
@@ -175,7 +184,7 @@ def _keep_fresh():
         if _source() != _made_from or time.monotonic() - asked > EVERY:
             asked = time.monotonic()
             try: refresh()
-            except Exception as e: ic("phonebook", e)
+            except Exception as e: error("phonebook", e)
 
 
 def fetch():
@@ -191,7 +200,7 @@ def fetch():
         os.replace(CACHE + ".tmp", CACHE)
         fresh = True
     except Exception as e:
-        ic("kurt", e)
+        warning("kurt", e)
         fresh = False
     return cached()
 

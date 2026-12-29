@@ -12,6 +12,7 @@ import click
 import requests
 import urllib3
 from icecream import ic
+from logli import error
 from requests.adapters import HTTPAdapter
 from config import config, remember
 
@@ -67,10 +68,11 @@ def dial(number):
     try:
         answer = session().get(url, auth=(now.get("phone_user", "admin"), now.get("phone_password", "")), timeout=3)
         reachable = answer.status_code == 200
-        ic("dial", number, answer.status_code)
+        if reachable: ic("dial", number, answer.status_code)
+        else: error("dial", number, answer.status_code)
     except Exception as e:
         reachable = False
-        ic("dial", number, e)
+        error("dial", number, e)
     return reachable
 
 
@@ -83,7 +85,7 @@ def keep_warm():
                 session().get(f"https://{config()['phone']}/", timeout=3)
                 reachable = True
             except Exception as e:
-                if reachable: ic("phone", e)
+                if reachable: error("phone", e)
                 reachable = False
             time.sleep(EVERY)
     threading.Thread(target=ask, daemon=True).start()

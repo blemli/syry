@@ -11,7 +11,8 @@
 3. say a name: "Anna Meier", "Meier Anna", "Anna", "Frau Meier", "Muster AG", "ruf Anna Meier an", "Anna Handy"
 4. let go: the ring flickers, the number is on the telephone. lift the handset and it calls
 5. the ring stays dark and nothing is on the telephone: it was not sure whom you meant. say it again
-6. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
+6. somebody new in cashctrl: click the button three times, the ring flickers while kurt fetches the names
+7. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
 
 ## features
 
@@ -28,7 +29,7 @@ uv venv && uv pip install --python .venv -r requirements.txt
 .venv/bin/python phone.py "anna meier"   # dial without talking
 ```
 
-every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`.
+every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`, `logli.py`.
 without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the file (16 kHz mono) into the microphone with every press.
 
 ## deploy
@@ -38,6 +39,8 @@ without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the fil
 ## maintain
 
 `ssh syry` (key only): `follow` · `errors` · `restart` · `status` · `update`
+
+the log from afar: with `"logli_secret"` in `~/.config/syry/config.json` every line also goes to https://log.problem.li/#@syry (`logli.py`): what was heard, who was meant, what was dialled. names and numbers leave the house then, without the key nothing does. `./logli.py` sends one line.
 
 ## install
 
@@ -111,8 +114,8 @@ Total CHF 275.50 for the ten parts with a price, of which CHF 34.45 are still to
 
 ## todo
 
-- [ ] on the pi: `update` (the short settings texts)
-- [ ] on the pi: `phone_user` and `phone_password` into `~/.config/syry/config.json`, the phone's address on http://syry.local, then `./phone.py --trust`
+- [x] on the pi: `update` (the short settings texts)
+- [x] on the pi: `phone_user` and `phone_password` into `~/.config/syry/config.json`, the phone's address on http://syry.local, then `./phone.py --trust`
 - [ ] yealink: the pi into the Action URI allow list, and the Action URL for outgoing calls (see telephone)
 - [ ] first real call: does `servlet?key=` put the number on this yealink's display?
 - [ ] a real swiss voice through the real microphone, and teach the names it misses

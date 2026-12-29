@@ -10,6 +10,7 @@ import threading
 import time
 import click
 from icecream import ic
+from logli import error
 from config import config
 
 MODEL = os.path.expanduser("~/.cache/vosk/vosk-model-small-de-0.15")  # the small one: only it can be told which phrases to expect
@@ -178,9 +179,9 @@ def _microphone():
                 ic("microphone", sd.query_devices(device, "input")["name"], rate)
                 time.sleep(3)
                 while stream.active and works(): time.sleep(1)
-            ic("microphone is silent or gone")
+            error("microphone is silent or gone")
         except Exception as e:
-            ic("microphone", e)
+            error("microphone", e)
         time.sleep(3)
         sd._terminate(); sd._initialize()  # portaudio only sees a replugged microphone after this
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """call by voice, offline"""
+import time
 import click
 from icecream import ic
 from hardware import button
@@ -8,10 +9,15 @@ import history
 import hotkey
 import hotspot
 import light
+from logli import error
 import phone
 import phonebook
 import teacher
 import trouble
+
+CLICK = 0.4   # a press shorter than this is a click, not a name
+CLICKS = 3    # so many clicks in a row: kurt asks cashctrl for the names now
+IN_A_ROW = 2  # seconds the clicks have together
 
 
 def mood():
@@ -27,18 +33,33 @@ def main():
     phone.keep_warm()
     history.listen()                          # the yealink tells whom it called: they win when two names sound alike
     button.when_held = hotspot.open           # held for 10 seconds: wifi for the settings page (qr code on the box)
+    clicks = []                               # when the last clicks were
     while True:
         light.idle(mood)
         button.wait_for_press()
+        pressed = time.monotonic()
         light.solid()
         microphone.listen(since=0.3)          # the last 300 ms before the press count too
         button.wait_for_release()
         if hotspot.just_opened(): continue    # that was the long hold, not a name
+        if time.monotonic() - pressed < CLICK:
+            microphone.heard()                # stop listening, nothing was said
+            clicks = [click for click in clicks if pressed - click < IN_A_ROW] + [pressed]
+            if len(clicks) == CLICKS:
+                clicks = []
+                light.pulse()
+                ic("three clicks: asking kurt")
+                try: phonebook.renew()        # kurt does not answer: the ring blinks 2x afterwards
+                except Exception as e: error("phonebook", e)
+            continue
         light.pulse()
         if teacher.is_waiting():              # the settings page asked: remember how this name sounds
             teacher.learn(microphone.heard_freely())
             continue
-        who = phonebook.find(microphone.heard())
+        heard = microphone.heard()
+        said = [guesses[0][0] for guesses in heard if guesses]  # the best guess per utterance
+        ic(said)
+        who = phonebook.find(heard)
         ic(who)
         if who:
             phone.dial(phonebook.dialable(who.number))

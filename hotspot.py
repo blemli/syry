@@ -21,6 +21,7 @@ import threading
 import time
 import click
 from icecream import ic
+from logli import error, warning
 
 ON_PI = sys.platform == "linux"
 CONNECTION = socket.gethostname() + "-hotspot"  # the nmcli wifi (ap mode) connection, created once with a random password
@@ -46,10 +47,10 @@ def _run(*cmd, input=None, timeout=60):
         return True, ""
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, input=input, timeout=timeout)
-        if r.returncode: ic(" ".join(cmd[:4]), (r.stderr or r.stdout).strip()[:200])
+        if r.returncode: warning(" ".join(cmd[:4]), (r.stderr or r.stdout).strip()[:200])
         return r.returncode == 0, r.stdout
     except (OSError, subprocess.TimeoutExpired) as e:
-        ic(" ".join(cmd[:4]), e)
+        error(" ".join(cmd[:4]), e)
         return False, ""
 
 
