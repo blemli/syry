@@ -53,7 +53,7 @@ def _rest():
             for step in list(range(0, 21)) + list(range(20, -1, -1)):
                 if not _show(step / 20, 0.08): break
         elif mood == "glowing":
-            _show(0.15, 0.5)
+            _show(0.04, 0.5)  # barely there
         elif mood:
             for _ in range(mood):
                 if not (_show(1, 0.25) and _show(0, 0.25)): break
