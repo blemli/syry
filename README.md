@@ -12,7 +12,8 @@
 4. let go: the ring flickers, the number is on the telephone. lift the handset and it calls
 5. the ring stays dark and nothing is on the telephone: it was not sure whom you meant. say it again
 6. somebody new in cashctrl: click the button three times, the ring flickers while kurt fetches the names
-7. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
+7. hands full: click four times, the ring glows. now the telephone calls right away, on its loudspeaker. four clicks again, or midnight, and it is off
+8. settings: http://syry.local. no network at hand: hold the button for 10 seconds and scan the sticker
 
 ## features
 
@@ -29,7 +30,7 @@ uv venv && uv pip install --python .venv -r requirements.txt
 .venv/bin/python phone.py "anna meier"   # dial without talking
 ```
 
-every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`, `logli.py`, `recordings.py`.
+every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`, `logli.py`, `recordings.py`, `loudspeaker.py`.
 without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the file (16 kHz mono) into the microphone with every press.
 
 ## deploy
@@ -66,6 +67,7 @@ several numbers: the order in the settings decides, "Anna Handy / privat / Gesch
     solid       it listens
     flickering  it thinks
     dark        ready (or not sure whom you meant)
+    glowing     ready, and it calls by itself on the loudspeaker (four clicks, until midnight)
     breathing   the settings wifi is open (10 minutes)
     blinking a number, break, again: something is missing
     2x  kurt does not answer (the names are the copy from last time)
@@ -75,6 +77,7 @@ several numbers: the order in the settings decides, "Anna Handy / privat / Gesch
 ## telephone
 
 `https://<phone>/servlet?key=<number>` puts the number on the display. another model wants another url: `"dial_url"` in config.json, with `{phone}` and `{number}`.
+`https://<phone>/servlet?key=number=<number>` makes it call right away, on the loudspeaker while the handset lies: that is the four clicks (`loudspeaker.py`, `"loud_url"` for another model). nobody looks at the display first then, so it is off by itself at midnight. try it: `./phone.py --loud 0521234567`
 the yealink signs its own certificate, so syry is told once which one is its phone (`./phone.py --trust`) and gives the login to nobody else. the settings page has no login, so an address changed there is not enough: the same phone on a new address just works, another phone has to be entered over the settings wifi (somebody stands at the box) or trusted with `./phone.py --trust`.
 
 who gets called often wins when two names sound alike. so that calls dialled by hand count too: yealink web page → Features → Action URL → Outgoing call: `http://syry.local:8765/call?n=$remote` (`history.py`, only the phone of the settings is listened to).

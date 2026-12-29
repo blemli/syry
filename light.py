@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """the ring around the button: solid while it listens, pulsing while it thinks, and while nobody talks whatever the mood is:
-dark, breathing, or blinking a number (n blinks, a break, again). ./light.py = shows them all"""
+dark, glowing, breathing, or blinking a number (n blinks, a break, again). ./light.py = shows them all"""
 import threading
 import time
 from hardware import led
 
-_mood = None                  # a function: 0 = dark, "breathing", or how many blinks
+_mood = None                  # a function: 0 = dark, "glowing", "breathing", or how many blinks
 _resting = threading.Event()  # nobody talks
 _lock = threading.Lock()      # the led belongs to the resting loop only while resting
 
@@ -52,6 +52,8 @@ def _rest():
         if mood == "breathing":
             for step in list(range(0, 21)) + list(range(20, -1, -1)):
                 if not _show(step / 20, 0.08): break
+        elif mood == "glowing":
+            _show(0.15, 0.5)
         elif mood:
             for _ in range(mood):
                 if not (_show(1, 0.25) and _show(0, 0.25)): break
@@ -63,7 +65,7 @@ def _rest():
 threading.Thread(target=_rest, daemon=True).start()
 
 if __name__ == "__main__":
-    for name, show in [("solid", solid), ("pulse", pulse), ("breathing", lambda: idle(lambda: "breathing")), ("3 blinks", lambda: idle(lambda: 3)), ("dark", lambda: idle(lambda: 0))]:
+    for name, show in [("solid", solid), ("pulse", pulse), ("breathing", lambda: idle(lambda: "breathing")), ("glowing", lambda: idle(lambda: "glowing")), ("3 blinks", lambda: idle(lambda: 3)), ("dark", lambda: idle(lambda: 0))]:
         print(name)
         show()
         time.sleep(6)

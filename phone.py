@@ -2,7 +2,7 @@
 """the yealink on the desk: put a number on its display. lift the handset and it calls.
 ./phone.py --trust = this is my phone: remember its certificate (once, and again when the phone is replaced or reset)
 ./phone.py 0521234567 = that number · ./phone.py "anna meier" = closest name in kurt's phonebook
-by hand in ~/.config/syry/config.json: phone_user, phone_password (the phone's web login), dial_url if this model wants another one.
+by hand in ~/.config/syry/config.json: phone_user, phone_password (the phone's web login), dial_url and loud_url if this model wants other ones.
 the phone only obeys addresses it knows: its web page -> Features -> Remote Control -> Action URI allow IP list -> the pi"""
 import hashlib
 import ssl
@@ -17,6 +17,7 @@ from requests.adapters import HTTPAdapter
 from config import config, remember
 
 DIAL_URL = "https://{phone}/servlet?key={number}"
+LOUD_URL = "https://{phone}/servlet?key=number={number}"  # the phone calls by itself, on the loudspeaker while the handset lies
 EVERY = 20  # seconds between two "are you there?": keeps the line to the phone warm, so dialling is instant
 WHY = {401: "the phone's login is wrong: phone_user and phone_password in config.json", 403: "the phone does not obey the pi: its Action URI allow IP list"}
 
@@ -62,19 +63,19 @@ def session():
     return _session
 
 
-def dial(number):
-    """the number appears on the phone. True = the phone took it"""
+def dial(number, loud=False):
+    """the number appears on the phone. loud: the phone calls it right away, on its loudspeaker. True = the phone took it"""
     global reachable
     now = config()
-    url = now.get("dial_url", DIAL_URL).format(phone=now["phone"], number=number)
+    url = (now.get("loud_url", LOUD_URL) if loud else now.get("dial_url", DIAL_URL)).format(phone=now["phone"], number=number)
     try:
         answer = session().get(url, auth=(now.get("phone_user", "admin"), now.get("phone_password", "")), timeout=3)
         reachable = answer.status_code == 200
-        if reachable: ic("dial", number, answer.status_code)
-        else: error("dial", number, answer.status_code, WHY.get(answer.status_code, "the phone did not take it"))
+        if reachable: ic("dial", number, loud, answer.status_code)
+        else: error("dial", number, loud, answer.status_code, WHY.get(answer.status_code, "the phone did not take it"))
     except Exception as e:
         reachable = False
-        error("dial", number, e)
+        error("dial", number, loud, e)
     return reachable
 
 
@@ -96,8 +97,9 @@ def keep_warm():
 
 @click.command(help=__doc__)
 @click.argument("who", required=False)
+@click.option("--loud", is_flag=True, help="the phone calls right away, on its loudspeaker")
 @click.option("--trust", "trust_anew", is_flag=True, help="this is my phone: remember the certificate it shows now")
-def main(who, trust_anew):
+def main(who, loud, trust_anew):
     if trust_anew: trust()
     if not who: return
     number = who
@@ -110,7 +112,7 @@ def main(who, trust_anew):
         number = whom.number
         print(whom.name, number)
     import phonebook
-    if not dial(phonebook.dialable(number)): raise click.ClickException("the phone did not take it")
+    if not dial(phonebook.dialable(number), loud): raise click.ClickException("the phone did not take it")
 
 
 if __name__ == "__main__":
