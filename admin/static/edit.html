@@ -10,6 +10,7 @@
     .je-object__title, .je-header { display: none !important; }
     .form-control { margin-bottom: 1.2em; }
     #status, #taught { min-height: 1.5em; color: #4a9; }
+    #recordings audio { display: block; margin-bottom: 1.2em; }
   </style>
 </head>
 <body>
@@ -22,6 +23,8 @@
   <select id="who"></select>
   <button id="teach">Aufnehmen</button>
   <p id="taught"></p>
+  <h2>Zuletzt gehört</h2>
+  <div id="recordings"></div>
   <script>
     const status = document.getElementById("status"), taught = document.getElementById("taught"), who = document.getElementById("who");
     const json = async (url, body) => (await fetch(url, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
@@ -39,6 +42,17 @@
       const r = await fetch("/config/set", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editor.getValue()) });
       status.textContent = r.ok ? "gespeichert" : "Fehler: " + await r.text();
     });
+    const recordings = async () => {
+      const list = document.getElementById("recordings");
+      list.replaceChildren(...(await json("/recordings")).flatMap(one => {
+        const about = document.createElement("div"), sound = document.createElement("audio");
+        about.textContent = new Date(one.when).toLocaleString("de-CH") + ": «" + one.said + "» = " + (one.meant || "niemand");
+        sound.controls = true; sound.preload = "none"; sound.src = "/recordings/" + one.file;
+        return [about, sound];
+      }));
+      if (!list.children.length) list.textContent = "noch nichts";
+    };
+    recordings();
     json("/people").then(names => names.forEach(name => who.add(new Option(name))));
     document.getElementById("teach").addEventListener("click", async () => {
       await json("/teach", { name: who.value });

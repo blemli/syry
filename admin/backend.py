@@ -9,7 +9,7 @@ import click, flask
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from config import SCHEMA, config, remember
-import phone, phonebook, teacher
+import phone, phonebook, recordings, teacher
 
 app = flask.Flask(__name__)
 app.json.sort_keys = False  # keep the field order of the schema
@@ -120,6 +120,20 @@ def teach():
         if name not in [contact.name for contact in phonebook.parse(phonebook.cached())]: return "nobody like that", 400
         teacher.ask(name)
     return flask.jsonify({**teacher.asked(), "waiting": teacher.is_waiting()})
+
+
+@app.route("/recordings")
+def recordings_list():
+    """the last 5 things said into the box"""
+    return flask.jsonify(recordings.kept())
+
+
+@app.route("/recordings/<name>")
+def recording(name):
+    if not re.fullmatch(r"\d+\.wav", name): return "no such recording", 404
+    answer = flask.send_from_directory(recordings.FOLDER, name, mimetype="audio/wav")
+    answer.headers["Cache-Control"] = "no-store"
+    return answer
 
 
 @click.command(help=__doc__)

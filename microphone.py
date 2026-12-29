@@ -118,6 +118,11 @@ def heard():
     return [[(guess["text"], guess["confidence"]) for guess in result.get("alternatives", [])] for result in results]
 
 
+def recording():
+    """the sound of the last take and its rate, for recordings.py"""
+    return _sound, _rate or 16000
+
+
 def heard_freely():
     """stop listening. the same sound, but any german word is allowed: how does the model spell what was said?"""
     import vosk

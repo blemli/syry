@@ -29,7 +29,7 @@ uv venv && uv pip install --python .venv -r requirements.txt
 .venv/bin/python phone.py "anna meier"   # dial without talking
 ```
 
-every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`, `logli.py`.
+every module is its own bench test: `microphone.py` (what does it hear? on the pi the service has the microphone: `sudo systemctl stop syry` first), `swiss.py rüegg`, `light.py`, `hardware.py`, `trouble.py`, `hotspot.py`, `history.py`, `logli.py`, `recordings.py`.
 without a microphone: `SYRY_MIC=some.wav .venv/bin/python syry.py` plays the file (16 kHz mono) into the microphone with every press.
 
 ## deploy
@@ -56,6 +56,8 @@ fresh pi: [setup-raspberry.md](~/problemli/howto/setup-raspberry.md), then `/opt
 syry only ever hears what is in kurt's phonebook, it cannot dial anything else. per person: first and last name in both orders, the first name alone (if nobody shares it), Herr/Frau and the last name, the firm. "ruf ... an" and "... anrufen" around it are fine.
 
 the german model does not know many swiss names. `swiss.py` spells them with words it does know, and tries what a swiss mouth makes of them (Bühlmann = "bühl mann" and "bühl me"). what it cannot spell, and whatever it keeps getting wrong, you teach: settings → "Namen aufnehmen", pick the person, hold the button and say the name your way. what the model heard becomes an "Übername". nicknames go there too ("mami"), also for a bare number.
+
+why did it not understand? settings → "Zuletzt gehört" plays the last 5 things said into the box, with what it heard and whom it meant (`recordings.py`). the settings page has no login: whoever is in the lan can listen to them.
 
 several numbers: the order in the settings decides, "Anna Handy / privat / Geschäft" picks one. kurt does not label the numbers yet, so syry guesses: 07x is a mobile, and of two alike the first is work. a `label="mobileWork"` on kurt's `<Telephone>` would end the guessing (`phonebook.KINDS`).
 

@@ -12,6 +12,7 @@ import light
 from logli import error
 import phone
 import phonebook
+import recordings
 import teacher
 import trouble
 
@@ -54,13 +55,16 @@ def main():
             continue
         light.pulse()
         if teacher.is_waiting():              # the settings page asked: remember how this name sounds
-            teacher.learn(microphone.heard_freely())
+            said = microphone.heard_freely()
+            recordings.keep(*microphone.recording(), said, "")
+            teacher.learn(said)
             continue
         heard = microphone.heard()
         said = [guesses[0][0] for guesses in heard if guesses]  # the best guess per utterance
         ic(said)
         who = phonebook.find(heard)
         ic(who)
+        recordings.keep(*microphone.recording(), ", ".join(said), who.name if who else "")  # the settings page plays the last 5
         if who:
             phone.dial(phonebook.dialable(who.number))
 
