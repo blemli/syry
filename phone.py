@@ -18,6 +18,7 @@ from config import config, remember
 
 DIAL_URL = "https://{phone}/servlet?key={number}"
 EVERY = 20  # seconds between two "are you there?": keeps the line to the phone warm, so dialling is instant
+WHY = {401: "the phone's login is wrong: phone_user and phone_password in config.json", 403: "the phone does not obey the pi: its Action URI allow IP list"}
 
 reachable = True
 _session, _made_for = None, None
@@ -44,6 +45,7 @@ def trust():
     ./phone.py --trust, or a new address saved over the settings wifi. the settings page has no login, so an address
     changed from the lan must not be enough to get the phone's login sent somewhere else"""
     remember(phone_fingerprint=fingerprint(config()["phone"]))
+    ic("trusted", config()["phone"])
 
 
 def session():
@@ -69,7 +71,7 @@ def dial(number):
         answer = session().get(url, auth=(now.get("phone_user", "admin"), now.get("phone_password", "")), timeout=3)
         reachable = answer.status_code == 200
         if reachable: ic("dial", number, answer.status_code)
-        else: error("dial", number, answer.status_code)
+        else: error("dial", number, answer.status_code, WHY.get(answer.status_code, "the phone did not take it"))
     except Exception as e:
         reachable = False
         error("dial", number, e)
@@ -83,6 +85,7 @@ def keep_warm():
         while True:
             try:
                 session().get(f"https://{config()['phone']}/", timeout=3)
+                if not reachable: ic("the phone answers again")
                 reachable = True
             except Exception as e:
                 if reachable: error("phone", e)

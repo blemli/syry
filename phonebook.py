@@ -198,6 +198,7 @@ def fetch():
         os.makedirs(os.path.dirname(CACHE), exist_ok=True)
         with io.open(CACHE + ".tmp", "w", encoding="utf-8") as f: f.write(answer.text)
         os.replace(CACHE + ".tmp", CACHE)
+        if not fresh: ic("kurt answers again")
         fresh = True
     except Exception as e:
         warning("kurt", e)

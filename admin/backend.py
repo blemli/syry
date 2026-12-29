@@ -6,6 +6,7 @@ the phone has saved once they get a redirect to this page (-> the phone shows it
 a working internet would give, so the captive window closes with "connected"."""
 import ipaddress, os, re, socket, sys, time
 import click, flask
+from icecream import ic
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from config import SCHEMA, config, remember
@@ -91,7 +92,8 @@ def config_set():
     if not isinstance(new, dict): return "json object expected", 400
     wrong = [key for key in FIELDS if key in new and not fits(new[key], SCHEMA["properties"][key])]
     if wrong: return "does not fit: " + ", ".join(wrong), 400
-    before = config()["phone"]
+    before, old = config()["phone"], config()
+    ic("settings saved", [key for key in FIELDS if key in new and new[key] != old[key]], hotspot_client())
     remember(**{key: new[key] for key in FIELDS if key in new})  # only the editable fields
     if hotspot_client():
         signed_in[flask.request.remote_addr] = time.time()  # from now on this phone's probes say "online"
@@ -119,6 +121,7 @@ def teach():
         name = (flask.request.get_json(silent=True) or {}).get("name")
         if name not in [contact.name for contact in phonebook.parse(phonebook.cached())]: return "nobody like that", 400
         teacher.ask(name)
+        ic("teach me", name)
     return flask.jsonify({**teacher.asked(), "waiting": teacher.is_waiting()})
 
 
